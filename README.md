@@ -47,7 +47,7 @@ Our comprehensive security validation demonstrates a **100% detection rate** acr
 | JOP via Indirect Jump      | 2,500    | 0          | 100.0%         |
 | Stack Pivot                | 2,000    | 0          | 100.0%         |
 | Gadget Chaining            | 2,500    | 0          | 100.0%         |
-| Spectre-v1                 | 100      | 0          | 100.0%         |
+| Spectre-v1                 | 3,000      | 0          | 100.0%         |
 
 All simulated attacks failed unequivocally at critical cryptographic verification points, typically due to MAC mismatches during instruction decryption or control flow key validation, confirming the robustness of our CFI mechanism.
 
@@ -59,10 +59,10 @@ While the framework provides strong security guarantees, the overhead of softwar
 
 | Workload Type        | Instructions | Base Time (s) | Secure Time (s) | Overhead |
 | :------------------- | :----------- | :------------ | :-------------- | :------- |
-| Cryptographic        | 10,000       | 0.0328s       | 2.9964s         | 91.4x    |
-| String Processing    | 15,000       | 0.0758s       | 4.1825s         | 55.1x    |
-| Scientific Computing | 50,000       | 0.1405s       | 12.3076s        | 87.6x    |
-| System Utilities     | 25,000       | 0.1610s       | 6.9292s         | 43.0x    |
+| Cryptographic        | 10,000       | 0.00221s       | 2.656s         | 120.3x    |
+| String Processing    | 15,000       | 0.0617s       | 4.8284s         | 78.2x    |
+| Scientific Computing | 50,000       | 0.1134s       | 12.8033s        | 112.9x    |
+| System Utilities     | 25,000       | 0.1017s       | 7.8156s         | 76.8x    |
 
 The performance overhead observed in our software-based Python implementation ranges from **43.0x to 91.4x**. This significant overhead is primarily attributable to the pervasive use of cryptographic operations for every instruction executed and every register/memory access.
 
